@@ -10,6 +10,9 @@ const orderSchema = new mongoose.Schema({
     }],
     totalAmount: { type: Number, required: true },
     status: { type: String, enum: ['Placed', 'Accepted', 'Out for Delivery', 'Delivered'], default: 'Placed' },
+    paymentMethod: { type: String, enum: ['COD', 'Online'], default: 'COD' },
+    paymentId: { type: String },
+    paymentStatus: { type: String, enum: ['Pending', 'Completed', 'Failed'], default: 'Pending' },
     deliveryAddress: {
         address: String,
         lat: Number,

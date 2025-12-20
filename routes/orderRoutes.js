@@ -6,7 +6,7 @@ const router = express.Router();
 // Place Order
 router.post('/', async (req, res) => {
     try {
-        const { userId, items, totalAmount, deliveryAddress } = req.body;
+        const { userId, items, totalAmount, deliveryAddress, paymentMethod, paymentId, paymentStatus } = req.body;
 
         if (!userId) {
             return res.status(400).json({ message: 'UserId is required' });
@@ -16,7 +16,10 @@ router.post('/', async (req, res) => {
             userId,
             items,
             totalAmount,
-            deliveryAddress
+            deliveryAddress,
+            paymentMethod,
+            paymentId,
+            paymentStatus
         });
 
         await newOrder.save();
